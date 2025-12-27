@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+    <div class="header">
+        <span>←</span>
+        <h3>Music World</h3>
+        <span>≡</span>
+    </div>
+
+    <!-- hidden checkbox -->
+    <input type="checkbox" id="play">
+
+    <div class="album-wrapper">
+        <div class="progress-ring"></div>
+        <img src="thalapathy.jpg" class="album">
+    </div>
+
+    <h2 class="song">Thalapathy Kacheri</h2>
+    <p class="artist">The Weekend</p>
+
+    <div class="controls">
+        <span>⏮</span>
+        <label for="play" class="play-btn"></label>
+        <span>⏭</span>
+    </div>
+</div>
+
+</body>
+</html>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: lightpink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phone {
+    width: 300px;
+    height: 560px;
+    background: #fff;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* album section */
+.album-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 40px auto 20px;
+}
+
+.album {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* circular progress */
+.progress-ring {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid #eee;
+    border-top: 6px solid lightpink;
+    transform: rotate(-45deg);
+}
+
+/* animate when checked */
+#play:checked ~ .album-wrapper .progress-ring {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(315deg); }
+}
+
+/* text */
+.song {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.artist {
+    font-size: 13px;
+    color: gray;
+    margin-bottom: 30px;
+}
+
+/* controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.controls span {
+    font-size: 20px;
+    color: #999;
+}
+
+/* play button */
+.play-btn {
+    width: 60px;
+    height: 60px;
+    background: lightpink;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+}
+
+/* play icon */
+.play-btn::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 18px;
+    border-style: solid;
+    border-width: 12px 0 12px 18px;
+    border-color: transparent transparent transparent white;
+}
+
+/* pause icon */
+#play:checked ~ .controls .play-btn::before {
+    width: 6px;
+    height: 24px;
+    background: white;
+    left: 20px;
+    top: 18px;
+    box-shadow: 14px 0 white;
+    border: none;
+}
+
+/* hide checkbox */
+#play {
+    display: none;
+}
+</style>
